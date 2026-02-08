@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Café Counter System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav>
+    <a id="nav-counter" class="active" onclick="showSection('counter')">Counter</a>
+    <a id="nav-pending" onclick="showSection('pendingPage')">Order Pending</a>
+    <a id="nav-sales" onclick="showSection('sales')">Sales Log</a>
+  </nav>
+
+  <!-- COUNTER -->
+  <div id="counter" class="main">
+    <div class="menu-column">
+      <div class="section"><h3>Milkshake</h3><div class="section-content" id="milkshake"></div></div>
+      <div class="section"><h3>Hotdogs</h3><div class="section-content" id="hotdogs"></div><h3>Fries</h3><div class="section-content" id="fries"></div></div>
+      <div class="section"><h3>Milk Tea</h3><div class="section-content" id="milktea"></div></div>
+      <div class="section"><h3>Fruit Soda</h3><div class="section-content" id="fruitsoda"></div></div>
+
+      <div class="section"><h3>Frappey</h3><div class="section-content" id="frappey"></div></div>
+      <div class="section"><h3>Ice Cream</h3><div class="section-content" id="icecream"></div></div>
+
+      <div class="section"><h3>Waffles</h3><div class="section-content" id="waffles"></div></div>
+      <div class="section"><h3>Samyang & Add-ons</h3><div class="section-content" id="samyang"></div></div>
+
+      <div class="section"><h3>Non-Coffee</h3><div class="section-content" id="noncoffee"></div></div> 
+      
+      <div class="section"><h3>Coffee</h3><div class="section-content" id="coffee"></div></div>
+    </div>
+
+    <div class="side-column">
+      <div class="side-box">
+        <h3>CURRENT ORDERS:</h3>
+        <div id="current-pending"></div>
+        <p style="background-color: rgb(116, 255, 116); border-top: solid; border-bottom: solid; margin-top: 30px;"><strong>Total:</strong> ₱<span id="current-total">0</span></p>
+
+        <!-- Cash received input -->
+        <label for="cash-received"><b>Cash Received:</b></label>
+        <input style="padding-top: 10px; padding-bottom: 10px; border-radius: 10px; border: none; background-color: #ffeccb; font-size: 15px; padding-left: 5px; margin-bottom: 10px;" type="number" id="cash-received" min="0" step="0.01" placeholder="₱0">
+        <div style="display: flex; justify-content: center;">
+          <button id="clear-cash" class="cash-btn" style="background:#ffb3b3; width: 100%;">
+            Clear
+          </button>
+        </div>
+        
+
+
+        <!-- Change display -->
+         <div style="margin-top:8px; display: flex; justify-content: space-around;">
+          <button class="cash-btn" data-amount="50">₱50</button>
+          <button class="cash-btn" data-amount="100">₱100</button>
+          <button class="cash-btn" data-amount="500">₱500</button>
+          <button class="cash-btn" data-amount="1000">₱1000</button>
+        </div>
+
+        <p style="margin: 0%; font-weight: bold; border-top: solid;margin-top: 20px">CHANGE:</p>
+        <p style="margin: 0%; background-color: rgb(255, 156, 156); font-size: xx-large; border-bottom: solid; text-align: end;">₱<span id="change-amount">0</span></p>  
+
+        <button id="finishBtn" class="done-btn">Finish Order</button>
+      <div id="statusMsg" class="status-text"></div>
+    </div>
+
+    </div>
+  </div>
+
+  <!-- PENDING -->
+  <div id="pendingPage" style="display:none">
+    <h2 style="padding:18px; font-weight: bolder;">ORDER PENDINGS</h2>
+    <div id="pending-page"></div>
+  </div>
+
+  <!-- SALES -->
+  <div id="sales" style="display:none">
+    <h2 style="padding:18px;display:flex;justify-content:space-between; margin-bottom: 0%;">
+      <span style="font-weight: bolder;">SALES</span>
+      <button style="background-color: orange; border-radius: 10px; color: black; font-weight: bold; border: none; box-shadow: 0px 1px 10px;">CONFIDENTIAL RECORDS</button>
+      <button id="clearAllBtn" class="small-btn remove-btn">Clear All</button>
+    </h2>
+      <div id="overall-sales-container" style="background-color: brown; padding: 8px; color: #fff; font-weight: bold; display: flex; justify-content: start; align-items: center; gap: 20px;">
+        <span id="overall-sales">Overall Sales: ₱0</span>
+        <button id="toggle-overall" class="small-btn" style="background-color: #cac1b1; margin-left: 10px; color: black; font-weight: bold;">Hide</button>
+      </div>
+
+        <div id="sales-log"></div>
+  </div>
+
+  <div id="records-popup" style="display:none;">
+  <div class="records-content">
+    <h3>All Sales Records</h3>
+
+    <!-- Date buttons will be inserted here -->
+    <div id="records-dates" style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+
+    <!-- Sales for the selected date -->
+    <div id="records-list" style="overflow:auto; flex:1; border:1px solid #ddd; padding:8px; border-radius:8px;"></div>
+
+    <button id="close-records" class="small-btn remove-btn">Close</button>
+  </div>
+</div>
+
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
